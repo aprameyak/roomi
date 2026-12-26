@@ -164,10 +164,13 @@ export function ProfileScreen() {
 
       <View style={styles.profileSection}>
         <View style={styles.imageContainer}>
-          <Image
-            source={{ uri: profile.profileImage || 'https://via.placeholder.com/150x150' }}
-            style={styles.profileImage}
-          />
+          {profile.profileImage ? (
+            <Image source={{ uri: profile.profileImage }} style={styles.profileImage} />
+          ) : (
+            <View style={[styles.profileImage, styles.avatarPlaceholder]} accessibilityLabel="No profile photo">
+              <Text style={styles.avatarInitial}>{profile.name?.charAt(0).toUpperCase()}</Text>
+            </View>
+          )}
         </View>
 
         <Text style={styles.name}>{profile.name}</Text>
@@ -350,6 +353,15 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 60,
+  },
+  avatarPlaceholder: {
+    backgroundColor: '#e5e7eb',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarInitial: {
+    fontSize: 48,
+    color: '#6b7280',
   },
   imageOverlay: {
     position: 'absolute',
